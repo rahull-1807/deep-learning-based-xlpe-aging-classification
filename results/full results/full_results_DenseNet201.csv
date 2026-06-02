@@ -1,0 +1,2 @@
+Model,Accuracy (%),F1 Score (%),Test Loss,Test Time (s),Acc_h (%),Acc_l (%),Acc_m (%),Acc_vl (%)
+DenseNet201,93.75,93.68,0.2608,102.9,100.0,77.5,100.0,97.5

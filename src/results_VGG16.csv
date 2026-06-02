@@ -1,0 +1,2 @@
+Model,Accuracy (%),F1 Score (%),Val Loss,Train Time (s),Test Time (s),Acc_h (%),Acc_l (%),Acc_m (%),Acc_vl (%)
+VGG16,100.0,100.0,0.0017,20879.41,158.13,100.0,100.0,100.0,100.0

@@ -1,0 +1,2 @@
+Model,Accuracy (%),F1 Score (%),Test Loss,Train Time (s),Test Time (s),Acc_h(%),Acc_l(%),Acc_m(%),Acc_vl(%)
+ResNet50,96.88,96.88,0.2396,6890.35,41.96,100.0,92.5,97.5,97.5

@@ -1,0 +1,60 @@
+# Virtual Environments
+
+tf_env/
+venv/
+env/
+
+# Python Cache
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+
+.ipynb_checkpoints/
+
+# VS Code
+tf_env/
+models/
+dataset/
+*.keras
+*.h5
+*.zip
+.vscode/
+__pycache__/
+
+.vscode/
+
+# PyCharm
+
+.idea/
+
+# Operating System Files
+
+.DS_Store
+Thumbs.db
+
+# Logs
+
+*.log
+
+# Temporary Files
+
+*.tmp
+
+# Model Checkpoints (optional)
+
+# Uncomment if models are too large
+
+# *.keras
+
+# *.h5
+
+# Dataset (optional)
+
+# Uncomment if dataset is large
+
+# data/
+
+# dataset/

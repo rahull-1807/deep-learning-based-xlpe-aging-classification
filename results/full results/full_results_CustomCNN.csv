@@ -1,0 +1,2 @@
+Model,Accuracy (%),F1 Score (%),Test Loss,Test Time (s),Acc_h (%),Acc_l (%),Acc_m (%),Acc_vl (%)
+CustomCNN,95.62,95.62,0.155,6.32,100.0,92.5,100.0,90.0
