@@ -2,36 +2,58 @@
 
 ## Overview
 
-This project focuses on classifying the thermal aging condition of XLPE (Cross-Linked Polyethylene) cables using leakage current signals and recurrence plot (RP) representations. Leakage current signals are transformed into recurrence plot images, which are then used as input to various deep learning models for aging classification.
+This project focuses on the classification of thermally aged XLPE (Cross-Linked Polyethylene) cable insulation using leakage current analysis and deep learning techniques.
 
-The objective is to provide a reliable and automated method for cable condition monitoring and early detection of insulation degradation.
+Leakage current signals obtained from XLPE cable samples are transformed into Recurrence Plot (RP) images. These images are then used as input to deep learning models for automatic classification of cable aging levels.
+
+The proposed approach helps in non-destructive condition monitoring of power cable insulation and enables early detection of insulation degradation.
 
 ---
 
-## Motivation
+## Experimental Setup
 
-XLPE cables are widely used in power transmission and distribution systems due to their excellent insulation properties and thermal stability. However, prolonged thermal stress degrades the insulation, resulting in increased leakage current and possible cable failure.
+![Experimental Setup](assets/setup.png)
 
-This work aims to utilize leakage current analysis and deep learning to classify different aging levels of XLPE cable insulation.
+The experimental setup consists of:
+
+* High Voltage AC Test System
+* XLPE Cable Sample
+* Leakage Current Sensing Circuit
+* Oscilloscope
+* Data Acquisition System
+
+Leakage current signals are measured under different thermal aging conditions and recorded for further processing.
 
 ---
 
 ## Methodology
 
-### Complete Pipeline
+![Pipeline](assets/pipeline.png)
 
-Leakage Current Signal
-→ Disturbance Signal Extraction
-→ Recurrence Plot Generation
-→ Deep Learning Models
-→ Aging Classification
+### Workflow
 
-### Aging Classes
+1. Leakage current signal acquisition
+2. Signal preprocessing
+3. Recurrence Plot generation
+4. Deep learning model training
+5. Aging level classification
 
-* VL : Very Light Aging
-* L : Light Aging
-* M : Moderate Aging
-* H : High Aging
+The recurrence plot converts time-series leakage current signals into image representations suitable for deep learning analysis.
+
+---
+
+## Thermal Aging Classes
+
+The dataset consists of four aging conditions:
+
+| Class | Description    |
+| ----- | -------------- |
+| VL    | Very Low Aging |
+| L     | Low Aging      |
+| M     | Medium Aging   |
+| H     | High Aging     |
+
+As thermal aging increases, insulation degradation becomes more severe, causing larger leakage current distortion and non-linear behavior.
 
 ---
 
@@ -46,21 +68,9 @@ Leakage Current Signal
 
 ---
 
-## Experimental Setup
+## Classification Results
 
-The experimental setup consists of:
-
-* High Voltage Test System
-* XLPE Cable Sample
-* Sensing Circuit
-* Oscilloscope
-* Data Acquisition System
-
-Leakage current signals are recorded from thermally aged cable samples and used for further analysis.
-
----
-
-## Results
+![Accuracy Comparison](assets/accuracy.png)
 
 | Model       | Accuracy (%) |
 | ----------- | ------------ |
@@ -73,43 +83,55 @@ Leakage current signals are recorded from thermally aged cable samples and used 
 
 ### Key Observations
 
-* VGG16 and AlexNet achieved the highest classification accuracy.
-* Deep learning models successfully extracted aging-related features from recurrence plot images.
-* t-SNE visualization showed good separation between aging classes.
-* Small confusion was observed between intermediate aging levels due to gradual degradation behavior.
+* AlexNet and VGG16 achieved the highest classification accuracy.
+* Transfer learning significantly improved performance.
+* Deep learning models successfully extracted aging-related features from recurrence plots.
+* High classification accuracy demonstrates the effectiveness of leakage current based diagnostics.
 
 ---
 
-## Feature Visualization
+## Feature Visualization using t-SNE
 
-t-SNE was used to visualize features extracted from the final layers of each model.
+![t-SNE Visualization](assets/tsne.png)
 
-The visualization showed:
+t-SNE was used to visualize features extracted from the deep learning models.
 
-* Clear clustering of different aging classes.
-* Strong feature separability for VGG16 and AlexNet.
-* Better discrimination between highly aged and lightly aged cable samples.
+### Observations
+
+* Distinct clusters are formed for different aging levels.
+* Better separation indicates stronger feature extraction capability.
+* VGG16 and AlexNet showed the clearest class separation.
 
 ---
 
 ## Technologies Used
 
 * Python
-* TensorFlow / Keras
+* TensorFlow
+* Keras
 * NumPy
-* Scikit-Learn
 * Matplotlib
-* OpenCV
+* Scikit-Learn
+
+---
+
+## Applications
+
+* Condition monitoring of power cables
+* Predictive maintenance
+* Insulation health assessment
+* Smart grid monitoring systems
+* Early fault detection
 
 ---
 
 ## Future Scope
 
-* Real-time cable condition monitoring
-* Testing under noisy environments
-* Larger and more diverse datasets
-* Integration with IoT-based monitoring systems
-* Classification of additional insulation defects
+* Real-time online cable monitoring
+* Larger industrial datasets
+* Multi-fault classification
+* Edge deployment for field monitoring
+* Integration with IoT-based diagnostic systems
 
 ---
 
@@ -120,3 +142,15 @@ Rahul Chouhan
 Department of Electrical Engineering
 
 Indian Institute of Technology (BHU), Varanasi
+
+---
+
+## Repository Structure
+
+```text
+assets/      -> Figures and visualizations
+results/     -> Classification reports and plots
+src/         -> Deep learning training and evaluation scripts
+tsne/        -> t-SNE visualization scripts
+README.md    -> Project documentation
+```
